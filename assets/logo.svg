@@ -1,68 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Wibuku logo">
-  <title>Wibuku</title>
-  <defs>
-    <linearGradient id="shield" x1="40" y1="24" x2="216" y2="232" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1c1400"/>
-      <stop offset="0.55" stop-color="#140e00"/>
-      <stop offset="1" stop-color="#0a0800"/>
-    </linearGradient>
-    <linearGradient id="goldBase" x1="48" y1="72" x2="208" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="0.5" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#b45309"/>
-    </linearGradient>
-    <linearGradient id="goldLight" x1="64" y1="64" x2="192" y2="150" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fef3c7"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="prism" x1="112" y1="96" x2="150" y2="168" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0a0800"/>
-      <stop offset="1" stop-color="#1c1400"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="128" cy="130" r="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bevel" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="0.5" stop-color="#b45309"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <clipPath id="hexClip">
-      <path d="M128 4 L235.4 66 L235.4 190 L128 252 L20.6 190 L20.6 66 Z"/>
-    </clipPath>
-  </defs>
-
-  <rect x="0" y="0" width="256" height="256" fill="url(#glow)"/>
-
-  <!-- outer bevel frame -->
-  <path d="M128 4 L235.4 66 L235.4 190 L128 252 L20.6 190 L20.6 66 Z" fill="url(#bevel)"/>
-  <!-- inner obsidian shield plate -->
-  <path d="M128 8 L231.9 68 L231.9 188 L128 248 L24.1 188 L24.1 68 Z" fill="url(#shield)"/>
-  <path d="M128 8 L231.9 68 L231.9 188 L128 248 L24.1 188 L24.1 68 Z" fill="none" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1.5"/>
-  <!-- engraved inner rule -->
-  <path d="M128 32 L211.1 80 L211.1 176 L128 224 L44.9 176 L44.9 80 Z" fill="none" stroke="#b45309" stroke-width="2" stroke-opacity="0.85"/>
-
-  <g clip-path="url(#hexClip)">
-    <!-- faceted golden W: left wing -->
-    <path d="M52 84 L84 84 L110 150 L96 176 Z" fill="url(#goldBase)"/>
-    <path d="M52 84 L84 84 L76 104 Z" fill="url(#goldLight)" opacity="0.9"/>
-    <path d="M84 84 L96 118 L110 150 L96 176 Z" fill="#b45309" opacity="0.55"/>
-    <!-- right wing (mirror) -->
-    <path d="M204 84 L172 84 L146 150 L160 176 Z" fill="url(#goldBase)"/>
-    <path d="M204 84 L172 84 L180 104 Z" fill="url(#goldLight)" opacity="0.9"/>
-    <path d="M172 84 L160 118 L146 150 L160 176 Z" fill="#b45309" opacity="0.55"/>
-    <!-- central V notch of the W -->
-    <path d="M110 150 L128 181 L146 150 L128 128 Z" fill="url(#goldLight)"/>
-    <path d="M110 150 L128 181 L128 128 Z" fill="#fbbf24" opacity="0.75"/>
-    <!-- play prism at center -->
-    <path d="M112 112 L152 130 L112 148 L112 112 Z" fill="url(#prism)" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M112 112 L152 130 L112 130 Z" fill="#fbbf24" opacity="0.18"/>
-  </g>
-
-  <!-- apex gem -->
-  <path d="M128 8 L146 32 L128 50 L110 32 Z" fill="url(#goldLight)"/>
-  <path d="M128 8 L146 32 L128 32 Z" fill="#fef3c7" opacity="0.8"/>
-  <!-- bottom keystone -->
-  <path d="M120 226 L136 226 L136 234 L128 248 L120 234 Z" fill="url(#goldBase)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img">
+<title>Wibuku</title>
+<rect width="192" height="192" rx="42" fill="#0c0b0e"/>
+<path fill="#f3f0e8" d="M43.0,58.3C42.3,59.3 42.2,61.0 42.4,62.8C42.7,64.5 43.5,66.9 44.4,69.1C45.2,71.3 46.5,73.7 47.6,76.0C48.7,78.3 49.9,80.7 50.9,83.0C52.0,85.3 53.0,87.7 54.0,90.0C55.0,92.3 56.0,94.7 57.0,97.1C58.0,99.5 59.0,101.9 59.9,104.4C60.9,106.9 61.8,109.5 62.7,112.1C63.6,114.7 64.4,117.4 65.2,120.0C66.1,122.6 66.9,125.4 67.8,127.4C68.6,129.5 69.4,131.5 70.3,132.2C71.2,133.0 72.1,133.0 73.1,132.2C74.0,131.4 75.0,129.5 75.9,127.6C76.8,125.6 77.8,123.1 78.4,120.6C79.1,118.2 79.6,115.6 79.7,113.0C79.8,110.4 79.5,107.9 79.1,105.3C78.7,102.8 77.9,100.3 77.2,97.8C76.4,95.2 75.6,92.8 74.7,90.2C73.8,87.7 72.9,85.2 72.0,82.7C71.1,80.1 70.2,77.5 69.2,75.0C68.1,72.5 67.2,69.8 65.8,67.6C64.3,65.3 62.6,63.1 60.5,61.4C58.4,59.8 55.7,58.5 53.4,57.7C51.1,56.9 48.5,56.5 46.8,56.6C45.0,56.7 43.7,57.3 43.0,58.3Z"/>
+<path fill="#f3f0e8" d="M134.9,57.7C133.2,58.5 131.4,59.8 129.8,61.4C128.2,63.1 126.6,65.3 125.2,67.5C123.9,69.7 122.9,72.3 121.9,74.8C120.9,77.2 120.1,79.8 119.2,82.2C118.4,84.8 117.6,87.2 116.7,89.8C115.8,92.3 114.9,94.8 114.1,97.3C113.3,99.9 112.4,102.5 111.9,105.1C111.5,107.7 111.2,110.3 111.3,112.9C111.4,115.5 111.9,118.2 112.6,120.6C113.2,123.1 114.2,125.6 115.1,127.6C116.0,129.5 117.0,131.4 117.9,132.2C118.9,133.0 119.8,133.0 120.7,132.2C121.6,131.5 122.4,129.5 123.2,127.4C124.1,125.4 124.9,122.6 125.8,120.1C126.6,117.6 127.4,114.9 128.3,112.4C129.2,109.9 130.1,107.5 131.1,105.1C132.0,102.7 133.0,100.3 134.0,98.0C135.0,95.7 136.0,93.3 137.0,91.0C138.0,88.7 139.0,86.3 140.0,84.0C141.0,81.7 142.1,79.3 143.1,77.0C144.2,74.7 145.5,72.3 146.2,70.0C147.0,67.7 147.8,65.3 147.6,63.4C147.4,61.5 146.4,59.8 145.2,58.6C143.9,57.5 141.8,56.8 140.1,56.7C138.4,56.5 136.6,56.9 134.9,57.7Z"/>
+<path fill="#d8251d" d="M93.2,79.5C91.8,79.9 90.2,80.8 89.2,82.0C88.3,83.2 87.8,85.2 87.8,87.0C87.7,88.8 88.3,91.0 88.8,93.0C89.2,95.0 89.8,97.0 90.5,99.0C91.2,101.0 92.0,103.5 92.8,105.0C93.5,106.5 94.4,108.1 95.2,108.2C96.1,108.4 97.0,107.1 97.8,105.8C98.5,104.4 99.3,102.0 100.0,100.0C100.7,98.0 101.4,96.0 102.0,94.0C102.6,92.0 103.5,89.9 103.5,88.0C103.5,86.1 103.2,84.1 102.2,82.8C101.3,81.4 99.5,80.3 98.0,79.8C96.5,79.2 94.7,79.1 93.2,79.5Z"/>
 </svg>
