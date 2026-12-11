@@ -1,0 +1,31 @@
+{
+  "name": "wibuku-scraper",
+  "version": "1.0.0",
+  "description": "Clean Node.js client for the Wibuku anime app backend (Retrofit route map recovered from the APK).",
+  "type": "module",
+  "main": "wibuku.js",
+  "exports": "./wibuku.js",
+  "scripts": {
+    "test": "node selfcheck.js && node test.js || true",
+    "selfcheck": "node selfcheck.js",
+    "live": "node test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImKhinne/wibuku-scraper.git"
+  },
+  "keywords": [
+    "wibuku",
+    "anime",
+    "scraper",
+    "streaming",
+    "rest",
+    "retrofit",
+    "node"
+  ],
+  "author": "ImKhinne",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
