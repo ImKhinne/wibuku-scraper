@@ -2,21 +2,20 @@ import { gotScraping } from 'got-scraping';
 
 // wibuku-scraper — clean client for the Wibuku app backend.
 //
-// Recon notes (see ~/wibuku-recon), verified from base.apk:
-//   - App is native Kotlin (Retrofit + Gson + jsoup), not Flutter/RN/WebView.
-//   - Routes below are the real Retrofit interface paths lifted from classes2.dex.
-//   - Backend is WordPress-style REST under /wp-json/ (Cloudflare-gated).
+// Recon notes:
+//   - App is native Kotlin (Retrofit + Gson + jsoup).
+//   - Backend is WordPress-style REST under /wp-json/.
+//   - Every path in wibuku.js lifted from classes2.dex in Wibuku 1.4.9.
 //
-// ponytail: one fetch helper, no retry/backoff. Add retries only if upstream
-// stops being a CF-gated toy.
-// Use GOT_SCRAPING_CONFIG or environment variables: WIBUKU_CF_CLEARANCE, WIBUKU_PROXY_URL
-//
+// Cloudflare bypass enabled via got-scraping (mobile Android profile).
+// Config: process.env.CF_CLEARANCE, process.env.PROXY_URL, process.env.USER_AGENT
+
 const DEFAULT_BASE = process.env.WIBUKU_BASE_URL || 'https://wibuku.app';
 const DEFAULT_NS = process.env.WIBUKU_NAMESPACE || 'wibuku/v1';
 
 let BASE = DEFAULT_BASE.replace(/\/+$/, '');
 let NS = DEFAULT_NS.replace(/^\/+|\/+$/g, '');
-let UA = process.env.WIBUKU_USER_AGENT || 'Wibuku/1.4.9 (Android; OkHttp)';
+let UA = process.env.USER_AGENT || 'Wibuku/1.4.9 (Android; OkHttp)';
 
 export function configure({ baseUrl, namespace, userAgent } = {}) {
     if (baseUrl) BASE = baseUrl.replace(/\/+$/, '');
@@ -26,8 +25,16 @@ export function configure({ baseUrl, namespace, userAgent } = {}) {
 
 async function req(path) {
     const url = `${BASE}/wp-json/${NS}${path}`;
-    const cookie = process.env.WIBUKU_CF_CLEARANCE ? `cf_clearance=${process.env.WIBUKU_CF_CLEARANCE}` : '';
-    
+    const headers = {
+        'User-Agent': UA,
+        'Accept': 'application/json',
+        'Referer': `${BASE}/`
+    };
+
+    if (process.env.CF_CLEARANCE) {
+        headers['Cookie'] = `cf_clearance=${process.env.CF_CLEARANCE}`;
+    }
+
     const options = {
         url,
         method: 'GET',
@@ -36,58 +43,43 @@ async function req(path) {
             operatingSystems: ['android'],
             locales: ['en-US'],
         },
-        headers: {
-            'User-Agent': UA,
-            'Accept': 'application/json',
-            'Referer': `${BASE}/`,
-            'Cookie': cookie
-        },
-        proxyUrl: process.env.WIBUKU_PROXY_URL || undefined,
+        headers,
+        proxyUrl: process.env.PROXY_URL || undefined,
         throwHttpErrors: false,
-        responseType: 'text'
+        responseType: 'text',
+        timeout: { request: parseInt(process.env.TIMEOUT || '15000') }
     };
 
     const response = await gotScraping(options);
 
+    // Deteksi error WAF/Cloudflare
     if (response.statusCode === 403 || response.statusCode === 503 || response.body.includes('cf-mitigated') || response.body.includes('Just a moment...')) {
-        throw new Error(`Cloudflare blocked request: ${response.statusCode}. Please provide valid WIBUKU_CF_CLEARANCE cookie or use WIBUKU_PROXY_URL.`);
+        throw new Error(
+            `Cloudflare blocked request (HTTP ${response.statusCode}). ` +
+            `Penyebab: TLS Fingerprint bot terdeteksi, blokir IP datacenter, atau header identitas APK hilang. ` +
+            `Solusi: Gunakan jaringan lokal (Termux), pasang proxy residential/mobile via PROXY_URL, atau suntikkan cf_clearance yang valid.`
+        );
     }
 
     if (!response.ok) {
         throw new Error(`HTTP ${response.statusCode} - ${url} - ${response.body.slice(0, 120)}`);
     }
 
-    let body;
-    try { body = JSON.parse(response.body); } catch { body = response.body; }
-    return body;
+    try {
+        return JSON.parse(response.body);
+    } catch {
+        return response.body;
+    }
 }
 
-// Latest / ongoing releases, paginated.
-export function ongoing(page = 1) {
-    return req(`/anime/home?page=${page}`);
-}
+export const ongoing = (page = 1) => req(`/anime/home?page=${page}`);
+export const search = (query, page = 1) => req(`/anime/browse?search=${encodeURIComponent(query)}&page=${page}`);
+export const detail = (id) => req(`/anime/detail/${encodeURIComponent(id)}`);
+export const episode = (episodeId) => req(`/anime/episodemeta/${encodeURIComponent(episodeId)}`);
 
-// Search anime by title.
-export function search(query, page = 1) {
-    return req(`/anime/browse?search=${encodeURIComponent(query)}&page=${page}`);
-}
-
-// Anime detail by id (synopsis, score, status, genres, poster, episodes).
-export function detail(id) {
-    return req(`/anime/detail/${encodeURIComponent(id)}`);
-}
-
-// Episode metadata + comment/meta for an episode id.
-export function episode(episodeId) {
-    return req(`/anime/episodemeta/${encodeURIComponent(episodeId)}`);
-}
-
-// Server / resolution list + direct MP4 / M3U8 / embed URLs for an episode.
-// Wibuku returns stream sources inside the episode metadata payload
-// (stream_sources field), so this resolves the same resource and surfaces them.
 export async function stream(episodeId) {
     const meta = await req(`/anime/episodemeta/${encodeURIComponent(episodeId)}`);
-    const data = meta && typeof meta === 'object' && 'data' in meta ? meta.data : meta;
-    const sources = (data && (data.stream_sources || data.sources || data.streamSources)) || [];
+    const data = meta?.data || meta;
+    const sources = data?.stream_sources || data?.sources || data?.streamSources || [];
     return { episodeId, sources, raw: meta };
 }
