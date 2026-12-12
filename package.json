@@ -29,6 +29,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "got-scraping": "^4.2.2"
+    "got-scraping": "^4.2.2",
+    "tough-cookie": "^6.1.1"
   }
 }
