@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { gotScraping } from 'got-scraping';
 
 // wibuku-scraper — clean client for the Wibuku app backend.
@@ -12,10 +11,6 @@ import { gotScraping } from 'got-scraping';
 // stops being a CF-gated toy.
 // Use GOT_SCRAPING_CONFIG or environment variables: WIBUKU_CF_CLEARANCE, WIBUKU_PROXY_URL
 //
-=======
-
-
->>>>>>> 099e58c128672f3613d71353ac5152dc7521e260
 const DEFAULT_BASE = process.env.WIBUKU_BASE_URL || 'https://wibuku.app';
 const DEFAULT_NS = process.env.WIBUKU_NAMESPACE || 'wibuku/v1';
 
